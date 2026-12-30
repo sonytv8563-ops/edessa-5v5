@@ -219,6 +219,7 @@ if (/Android/.test(navigator.userAgent)) $('#i-win').before($('#i-and'));
 {
   const d = $('#fragman'), v = d.querySelector('video');
   $('#fr-ac').addEventListener('click', () => { d.showModal(); v.play().catch(() => {}); });
-  d.addEventListener('click', e => { if (e.target !== v) d.close(); });
+  d.addEventListener('click', e => { if (e.target !== v) { v.pause(); d.close(); } });
+  d.addEventListener('cancel', () => v.pause());
   d.addEventListener('close', () => { v.pause(); v.currentTime = 0; });
 }
