@@ -214,3 +214,11 @@ new IntersectionObserver(l => { const g = l[0].isIntersecting; if (g && !gorunur
 
 /* Android'de Android düğmesi öne geçer */
 if (/Android/.test(navigator.userAgent)) $('#i-win').before($('#i-and'));
+
+/* Fragman: basınca açılır, kapanınca durur */
+{
+  const d = $('#fragman'), v = d.querySelector('video');
+  $('#fr-ac').addEventListener('click', () => { d.showModal(); v.play().catch(() => {}); });
+  d.addEventListener('click', e => { if (e.target !== v) d.close(); });
+  d.addEventListener('close', () => { v.pause(); v.currentTime = 0; });
+}
